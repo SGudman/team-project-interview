@@ -2,7 +2,8 @@
   "name": "team-store",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
