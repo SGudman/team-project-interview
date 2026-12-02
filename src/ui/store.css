@@ -29,6 +29,7 @@ button {
 }
 
 button:focus-visible,
+a:focus-visible,
 .shelf-list:focus-visible {
   outline: 3px solid var(--wine);
   outline-offset: 4px;
@@ -76,13 +77,49 @@ button:focus-visible,
   background: var(--page);
 }
 
+.action-button {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.action-button:hover:not(:disabled) {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.icon-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.action-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
 .nav-button[aria-current='page'] {
   border-color: var(--wine);
   background: var(--wine);
   color: var(--page);
 }
 
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .page-section {
+  flex: 1 0 auto;
   width: min(100% - 2rem, 66rem);
   margin: 0 auto;
   padding: 1.5rem 0 4rem;
@@ -103,24 +140,22 @@ button:focus-visible,
   text-align: center;
 }
 
-.about-contributor {
-  max-width: 38rem;
-  margin: 2rem auto 0;
-  padding-top: 1.25rem;
+.site-footer {
+  width: min(100% - 2rem, 66rem);
+  margin: auto auto 0;
+  padding: 1rem 0 1.5rem;
   border-top: 1px solid var(--brass);
+  font-size: 0.95rem;
+  line-height: 1.5;
   text-align: center;
 }
 
-.about-contributor h3 {
-  margin: 0 0 0.5rem;
-  font-family: Literata, Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 500;
+.site-footer p {
+  margin: 0.25rem 0;
 }
 
-.about-contributor p {
-  margin: 0;
-  line-height: 1.6;
+.site-footer a {
+  color: var(--wine);
 }
 
 .shelf-list {
@@ -143,6 +178,10 @@ button:focus-visible,
   padding: 0.5rem 0.75rem 0.75rem;
   scroll-snap-align: center;
   text-align: center;
+}
+
+.shelf-controls {
+  display: none;
 }
 
 .book-cover {
@@ -192,6 +231,34 @@ button:focus-visible,
   font-weight: 700;
 }
 
+.cart-empty {
+  text-align: center;
+}
+
+.cart-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--brass);
+}
+
+.cart-total {
+  max-width: 38rem;
+  margin: 1.5rem auto 0;
+  text-align: right;
+}
+
 @media (max-width: 38rem) {
   .site-header {
     gap: 1rem;
@@ -212,5 +279,16 @@ button:focus-visible,
   .shelf-book {
     flex: 0 0 76vw;
     padding-inline: 0.75rem;
+  }
+
+  .shelf-controls {
+    display: flex;
+    justify-content: space-between;
+    max-width: 58rem;
+    margin: 0 auto;
+  }
+
+  .shelf-control {
+    min-width: 6rem;
   }
 }
